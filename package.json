@@ -1,0 +1,13 @@
+{
+  "name": "vipps-payments-example",
+  "version": "1.0.0",
+  "description": "Vipps MobilePay ePayment, recurring agreements (Faste betalinger) and signed webhooks. No framework, no dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "register-webhook": "node scripts/register-webhook.js",
+    "test": "node --test test/webhook.test.js"
+  }
+}

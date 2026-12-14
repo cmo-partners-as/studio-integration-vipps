@@ -1,0 +1,10 @@
+{
+  "slug": "vipps",
+  "name": "Vipps MobilePay payments and subscriptions",
+  "category": "payments",
+  "summary": "Vipps ePayment, recurring agreements (Faste betalinger) and signed webhooks, with stop-and-refund. Node.js, no dependencies.",
+  "usedIn": ["CMO Studio", "Badstueshop"],
+  "language": "Node.js",
+  "needs": ["VIPPS_API_BASE", "VIPPS_CLIENT_ID", "VIPPS_CLIENT_SECRET", "VIPPS_SUBSCRIPTION_KEY", "VIPPS_MSN", "VIPPS_WEBHOOK_SECRET", "PUBLIC_URL", "ADMIN_TOKEN"],
+  "deployable": true
+}

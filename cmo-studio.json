@@ -1,0 +1,79 @@
+{
+  "name": "Vipps payments and subscriptions",
+  "description": "Take one-time payments and recurring subscriptions (Faste betalinger) with Vipps MobilePay. Includes a webhook that checks Vipps' signature and an admin call that stops a subscription and refunds the last charge.",
+  "runtime": "node",
+  "startup": "npm start",
+  "size": "small",
+  "database": false,
+  "mail": false,
+  "category": "Payments",
+  "author": "mhemrwq7",
+  "env": [
+    {
+      "name": "VIPPS_API_BASE",
+      "description": "https://apitest.vipps.no for tests, https://api.vipps.no for real money.",
+      "secret": false
+    },
+    {
+      "name": "VIPPS_CLIENT_ID",
+      "description": "Vipps Portal > your sales unit > Developer > API keys: client id.",
+      "secret": true
+    },
+    {
+      "name": "VIPPS_CLIENT_SECRET",
+      "description": "Vipps Portal, same page: client secret.",
+      "secret": true
+    },
+    {
+      "name": "VIPPS_SUBSCRIPTION_KEY",
+      "description": "Vipps Portal, same page: the Ocp-Apim-Subscription-Key (primary key).",
+      "secret": true
+    },
+    {
+      "name": "VIPPS_MSN",
+      "description": "The merchant serial number of your Vipps sales unit.",
+      "secret": false
+    },
+    {
+      "name": "VIPPS_WEBHOOK_SECRET",
+      "description": "Optional at first. The signing secret Vipps shows once when you register the webhook with npm run register-webhook.",
+      "secret": true
+    },
+    {
+      "name": "PUBLIC_URL",
+      "description": "The public address of this app without a slash at the end, e.g. https://pay.yourcompany.com. Vipps sends customers and webhooks here.",
+      "secret": false
+    },
+    {
+      "name": "ADMIN_TOKEN",
+      "description": "Made for you at the deploy: a random token that protects the admin call for stop and refund.",
+      "secret": true,
+      "generate": true
+    },
+    {
+      "name": "PAYMENT_AMOUNT_NOK",
+      "description": "Optional. Price of the one-time payment in whole kroner. Empty: 100.",
+      "secret": false
+    },
+    {
+      "name": "SUBSCRIPTION_AMOUNT_NOK",
+      "description": "Optional. Price of the subscription in whole kroner per period. Empty: 99.",
+      "secret": false
+    },
+    {
+      "name": "SUBSCRIPTION_INTERVAL",
+      "description": "Optional. MONTH or YEAR. Empty: MONTH.",
+      "secret": false
+    },
+    {
+      "name": "PRODUCT_NAME",
+      "description": "Optional. Name the customer sees in the Vipps app, 45 characters at most. Empty: Example product.",
+      "secret": false
+    }
+  ],
+  "asks": [
+    "Set my Vipps test keys and deploy this",
+    "Register the Vipps webhook for this app and ask me for the secret",
+    "Change the subscription to 149 kroner per year"
+  ]
+}

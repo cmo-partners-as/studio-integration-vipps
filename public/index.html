@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vipps example</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 28rem; margin: 4rem auto; padding: 0 1rem; }
+    button { font: inherit; padding: .6rem 1rem; margin: .25rem .5rem .25rem 0; cursor: pointer; }
+    #msg { color: #b00020; min-height: 1.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Vipps example</h1>
+  <p>Use the Vipps test app and a test user from the Vipps Portal while the API address is the test one.</p>
+  <button data-go="/api/pay">Pay once</button>
+  <button data-go="/api/subscribe">Subscribe</button>
+  <p id="msg"></p>
+  <script>
+    document.querySelectorAll('button').forEach((b) => b.addEventListener('click', async () => {
+      const msg = document.getElementById('msg');
+      msg.textContent = '';
+      try {
+        const r = await fetch(b.dataset.go, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+        const j = await r.json();
+        if (!j.url) throw new Error(j.error || 'No Vipps address came back');
+        if (j.reference) sessionStorage.setItem('ref', j.reference);
+        location.href = j.url;
+      } catch (e) { msg.textContent = e.message; }
+    }));
+  </script>
+</body>
+</html>

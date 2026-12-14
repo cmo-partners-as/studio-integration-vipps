@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Status</title>
+<style>body { font: 16px/1.5 system-ui, sans-serif; max-width: 28rem; margin: 4rem auto; padding: 0 1rem; }</style></head>
+<body>
+  <h1>Checking your payment</h1>
+  <p id="out">One moment.</p>
+  <p>This page only shows what Vipps says. Access is granted by the webhook.</p>
+  <script>
+    const q = location.search;
+    let tries = 0;
+    async function poll() {
+      tries++;
+      try {
+        const r = await fetch('/api/status' + q);
+        const j = await r.json();
+        const out = document.getElementById('out');
+        if (j.paid || j.status === 'ACTIVE') { out.textContent = 'Done. Thank you.'; return; }
+        if (['ABORTED', 'EXPIRED', 'TERMINATED', 'STOPPED'].includes(j.state || j.status)) { out.textContent = 'It was not completed: ' + (j.state || j.status); return; }
+        out.textContent = 'Waiting for Vipps: ' + (j.state || j.status || 'pending');
+      } catch (e) { document.getElementById('out').textContent = 'Could not check the status.'; }
+      if (tries < 20) setTimeout(poll, 2000);
+    }
+    poll();
+  </script>
+</body>
+</html>
