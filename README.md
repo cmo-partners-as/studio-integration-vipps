@@ -3,7 +3,7 @@
 Takes one-time payments (ePayment) and recurring subscriptions (Faste betalinger) with Vipps MobilePay, and receives Vipps webhooks with a checked signature.
 It also has an admin call that stops a subscription and refunds its last charge. Plain Node.js 22, no framework and no dependencies.
 
-Built by CMO Partners. **Used in:** CMO Studio, Badstueshop.
+Built by CMO Partners. **Used in:** [CMO Studio](https://studio.cmopartners.co/), [Badstueshop](https://badstueshop.no/).
 
 ## When to use it
 
